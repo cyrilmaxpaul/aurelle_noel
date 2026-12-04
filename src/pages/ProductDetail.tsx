@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams, Link as RouterLink, useNavigate } from 'react-router-dom'
 import { Alert, Box, Button, Chip, Container, Grid, IconButton, Rating, Stack, Typography } from '@mui/material'
 import AddIcon from '@mui/icons-material/Add'
@@ -15,6 +15,11 @@ export default function ProductDetail() {
   const navigate = useNavigate()
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
+
+  useEffect(() => {
+    setQty(1)
+    setAdded(false)
+  }, [slug])
   if (!product) return <Container sx={{ py: 10 }}><Typography variant="h3">Product not found</Typography><Button component={RouterLink} to="/shop">Return to collection</Button></Container>
   const others = products.filter(p => p.id !== product.id)
   const addToBag = () => { add(product, qty); setAdded(true) }
